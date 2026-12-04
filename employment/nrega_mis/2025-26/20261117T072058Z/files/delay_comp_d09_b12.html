@@ -1,0 +1,653 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><title>
+	R14.1 Delayed Compensation
+</title><link rel="shortcut icon" href="../images/title_logo.jpg" />
+    <style type="text/css" media="all">
+        @import url( http://nrega.nic.in/hp.css );
+    </style>
+    <style type="text/css">
+        i
+        {
+            display: inline;
+            color: Red;
+            font-size: 1.75em;
+            font-style: normal;
+            font-weight: bold;
+        }
+        .up:after
+        {
+            content: '▲';
+        }
+        .down:after
+        {
+            content: '▼';
+        }
+        .default:after
+        {
+            content: '⇅';
+            color: red;
+        }
+    </style>
+
+    <script>
+        /* Google Analytics code Start */
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-0YRJRBTY09');
+        /* Google Analytics code end */
+</script>
+
+</head>
+<body topmargin="0" leftmargin="0" rightmargin="0" bgcolor="Floralwhite">
+  <form name="aspnetForm" method="post" action="./delay_comp.aspx?rb_mon=Y&amp;page=B&amp;state_name=KERALA&amp;state_code=16&amp;district_name=PALAKKAD&amp;district_code=1606&amp;block_name=TRITHALA&amp;block_code=1606013&amp;fin_year=2025-2026&amp;source=national&amp;rbl=0&amp;Digest=qJ0%2fTGr658h0A45Pmcjy8A" id="aspnetForm">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="C0934623" />
+<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+    <div>
+        
+         <table border="0" width="100%" cellspacing="0" cellpadding="0" bgcolor='#ffe7b7'>
+            <tr>
+                <td width='17%' bgcolor='#ffffd5'>
+                    <font size="6" color="#bd1725" face="verdana"><b></b></font>
+                </td>
+                <td width="83%" align="right">
+                    <b><font face="Arial" color="Black" size="2">Govt. of India<br />
+                        Ministry of Rural Development<br />
+                        Department of Rural Development</font></b>
+                </td>
+            </tr>
+            </table>
+            <table border="0" width="100%" cellspacing="0" cellpadding="0" bgcolor='#FFBB55'>
+            <tr>
+                <td width="50%" bgcolor="#ffffd5" height="21" align="left">
+                    <font face="Arial" size="2" color="#bd1725"><b>
+                       The Mahatma Gandhi National Rural Employment Guarantee Act </b></font>
+                </td>
+                <td width="50%" bgcolor="#ffffd5" height="21" align="right">
+                    <font face="Arial" size="2" color="#bd1725">
+                        17-Nov-2026 12:55:50 PM&nbsp;</font>
+                </td>
+            </tr>
+        </table>
+        
+         
+    <table border="0" width="100%" cellspacing="0" cellpadding="0" bgcolor="#87CEFA">
+        <tr valign="top">
+            <td width="7%" bgcolor="#87CEFA" align="right">
+                <b>
+                    <a id="ctl00_ContentPlaceHolder1_back" tabindex="3" href="javascript:history.go(-1);">Back</a>&nbsp;&nbsp;
+                    <a id="ctl00_ContentPlaceHolder1_home" tabindex="4" href="../MISreport4.aspx?payload=uP3NIy69kvilwI5h-ChKy8IuOAUtO4w0b2lxBDW3zTYZ1O-DBaJYT1Pdjw0WZQjxuDbbwVNmLOjoWYPpbryGwg">Home</a></b>
+            </td>
+        </tr>
+    </table>
+    <center>
+        <h4>
+            <div id="ctl00_ContentPlaceHolder1_heading">
+                R14.1 Delayed Compensation FY :2025-2026</div>
+        </h4>
+        <table align="center" width="70%" bordercolor="#EBEBEB" style="border-collapse: collapse"
+            cellspacing="0">
+            <tr>
+                <td align="center">
+                    
+                </td>
+            </tr>
+            
+            <tr>
+                <td align="center" valign="top">
+                    <span id="ctl00_ContentPlaceHolder1_rdbuttondistrict"><b><input id="ctl00_ContentPlaceHolder1_rdbuttondistrict_0" type="radio" name="ctl00$ContentPlaceHolder1$rdbuttondistrict" value="0" checked="checked" tabindex="1" /><label for="ctl00_ContentPlaceHolder1_rdbuttondistrict_0">All Districts</label><input id="ctl00_ContentPlaceHolder1_rdbuttondistrict_1" type="radio" name="ctl00$ContentPlaceHolder1$rdbuttondistrict" value="1" onclick="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$ContentPlaceHolder1$rdbuttondistrict$1\&#39;,\&#39;\&#39;)&#39;, 0)" tabindex="1" /><label for="ctl00_ContentPlaceHolder1_rdbuttondistrict_1">Aspirational Districts</label></b></span>
+                </td>
+            </tr>
+        </table>
+    </center>
+    <center>
+        <span id="ctl00_ContentPlaceHolder1_lbl_head"><b>State :</b> KERALA    <b>District :</b>  PALAKKAD    <b>Block : </b> TRITHALA</span>
+        
+                <table align="center" width="99%" border="1" bordercolor="black" style="border-collapse: collapse"
+                    cellspacing="0">
+                    <tr bgcolor="silver">
+                        <td align="center" rowspan="2">
+                            S.No
+                        </td>
+                        
+                        <td align="center" rowspan="2">
+                            Panchayat
+                        </td>
+                        
+                        <td align="center" colspan="5">
+                            Delayed compensation
+                        </td>
+                        <td align="center" colspan="5">
+                            Rejection Reason(In Days)
+                        </td>
+                        <td align="center" rowspan="2">
+                            delayed compensation Paid [In Rs.]
+                        </td>
+                        <td align="center" rowspan="2">
+                            Due[In Rs.]
+                        </td>
+                    </tr>
+                    <tr bgcolor="silver">
+                        <td align="center">
+                            Payable (In Delay Days)
+                        </td>
+                        <td align="center">
+                            Payable Amount [In Rs.]
+                        </td>
+                        <td align="center">
+                            Approved (In Delay Days)
+                        </td>
+                        <td align="center">
+                            Approved Amount
+                        </td>
+                        <td align="center">
+                            Amount yet to be verified
+                        </td>
+                        <td align="center">
+                            Insufficient Fund
+                        </td>
+                        <td align="center">
+                            Natural Calamities
+                        </td>
+                        <td align="center">
+                            Compensation not due
+                        </td>
+                        <td align="center">
+                            Other
+                        </td>
+                        <td align="center">
+                            Total Rejected Days
+                        </td>
+                    </tr>
+                    <tr bgcolor="silver">
+                        <td align="center"><b>1</b>
+                        </td>
+                        <td align="center">
+                            <b>2
+                                <a id="ctl00_ContentPlaceHolder1_Repeater1_ctl00_LinkButton1" href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$Repeater1$ctl00$LinkButton1&#39;,&#39;&#39;)"><i class="up"></i></a></b>
+                        </td>
+                        <td align="center">
+                            <b>3
+                                <a id="ctl00_ContentPlaceHolder1_Repeater1_ctl00_LinkButton2" href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$Repeater1$ctl00$LinkButton2&#39;,&#39;&#39;)"><i class="default"></i></a></b>
+                        </td>
+                        <td align="center">
+                            <b>4<a id="ctl00_ContentPlaceHolder1_Repeater1_ctl00_LinkButton3" href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$Repeater1$ctl00$LinkButton3&#39;,&#39;&#39;)"><i class="default"></i></a></b>
+                        </td>
+                        <td align="center">
+                            <b>5<a id="ctl00_ContentPlaceHolder1_Repeater1_ctl00_LinkButton4" href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$Repeater1$ctl00$LinkButton4&#39;,&#39;&#39;)"><i class="default"></i></a></b>
+                        </td>
+                        <td align="center">
+                            <b>6<a id="ctl00_ContentPlaceHolder1_Repeater1_ctl00_LinkButton5" href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$Repeater1$ctl00$LinkButton5&#39;,&#39;&#39;)"><i class="default"></i></a></b>
+                        </td>
+                        <td align="center">
+                            <b>7<a id="ctl00_ContentPlaceHolder1_Repeater1_ctl00_LinkButton6" href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$Repeater1$ctl00$LinkButton6&#39;,&#39;&#39;)"><i class="default"></i></a></b>
+                        </td>
+                        <td align="center">
+                            <b>8<a id="ctl00_ContentPlaceHolder1_Repeater1_ctl00_LinkButton7" href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$Repeater1$ctl00$LinkButton7&#39;,&#39;&#39;)"><i class="default"></i></a></b>
+                        </td>
+                        <td align="center">
+                            <b>9<a id="ctl00_ContentPlaceHolder1_Repeater1_ctl00_LinkButton8" href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$Repeater1$ctl00$LinkButton8&#39;,&#39;&#39;)"><i class="default"></i></a>
+                            </b>
+                        </td>
+                        <td align="center">
+                            <b>10<a id="ctl00_ContentPlaceHolder1_Repeater1_ctl00_LinkButton9" href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$Repeater1$ctl00$LinkButton9&#39;,&#39;&#39;)"><i class="default"></i></a></b>
+                        </td>
+                        <td align="center">
+                            <b>11<a id="ctl00_ContentPlaceHolder1_Repeater1_ctl00_LinkButton10" href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$Repeater1$ctl00$LinkButton10&#39;,&#39;&#39;)"><i class="default"></i></a></b>
+                        </td>
+                        <td align="center">
+                            <b>12<a id="ctl00_ContentPlaceHolder1_Repeater1_ctl00_LinkButton11" href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$Repeater1$ctl00$LinkButton11&#39;,&#39;&#39;)"><i class="default"></i></a></b>
+                        </td>
+                        <td align="center">
+                            <b>13*<a id="ctl00_ContentPlaceHolder1_Repeater1_ctl00_LinkButton12" href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$Repeater1$ctl00$LinkButton12&#39;,&#39;&#39;)"><i class="default"></i></a></b>
+                        </td>
+                        <td align="center">
+                            <b>14=6-13<a id="ctl00_ContentPlaceHolder1_Repeater1_ctl00_LinkButton13" href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$Repeater1$ctl00$LinkButton13&#39;,&#39;&#39;)"><i class="default"></i></a></b>
+                        </td>
+                    </tr>
+            
+                <tr>
+                    <td align="center">
+                        
+                    </td>
+                    <td align="left">
+                         Total 
+                    </td>
+                    <td align="right">
+                        4197
+                    </td>
+                    <td align="right">
+                        7417
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        <font color="red">
+                            0</font>
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        4197
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        4197
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td align="center">
+                        1
+                    </td>
+                    <td align="left">
+                        Anakkara
+                    </td>
+                    <td align="right">
+                        741
+                    </td>
+                    <td align="right">
+                        <a href="delay_comp_dtl.aspx?payload=i62Sq_hg7bKMn15zHOwYR-f-yM7ptXLUcejwgxYQZUxSYpXzZ4znfEmO1alFUlohm8gxocwgA_7Ci36Jr_rmwwSJcLgecEWdhJnnWjTmrzyp0R28q0jmcTh9Bo9IuwCRLP7NPBkxgnC1d-E4UQs1O9A03kigYqNy_YUrlG9_67F2Oh-DBiZXwwQ8Rzc5f1pUEuZMm2j9C4cHRz1fkqVtP1R0CWxL114uMgFZVVFgdCl2rk6gmGR0L6WVEDH2SXinPQbjBiyxLYvVguQVcshho3pekIFWg_VzfU7YGeciCarFiyLWhXEkeX_hhj-Q4PmKj0xl7lA7g7GMtpRMAc2wAmgQ3nCmDh3fu2-iRFuYgP0">1645</a> 
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        <font color="red">
+                            0</font>
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        741
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        741
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td align="center">
+                        2
+                    </td>
+                    <td align="left">
+                        Chalissery
+                    </td>
+                    <td align="right">
+                        600
+                    </td>
+                    <td align="right">
+                        <a href="delay_comp_dtl.aspx?payload=SOKcZLnUFrtbvtRN4-R18yY0hGNZELyr4mNlNwmJYoMJISlMVa5OkzwnJFWR2ML6eGOs2R43kxwZ8jXDo82rYLO10iUu0fGLTaJOVvNEFn4i33GYGfq6VZr4EdN8MFk-taXWZ9t60U6119HHUsBw9XNLmeqGK9Pldnn2gWyHCI_HAZl63YKUjOzYzLr3SMAYeTeUmQp9kJXSevZ2uPIDDsGx2hO_M5xmTHPayBkfFAM_wBgwNVuEvjGS2HCuobHVMVGvru2pFJu68NWqtfUp_WFzQ5PLIspf4zi4frDZyswF_JFlQ6LmybLs2B9AOcVbCTMBWu3doFvlm20uksVZwkJXSpucRVwE8Za66yU0CWw">1259</a> 
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        <font color="red">
+                            0</font>
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        600
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        600
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td align="center">
+                        3
+                    </td>
+                    <td align="left">
+                        Kappur
+                    </td>
+                    <td align="right">
+                        321
+                    </td>
+                    <td align="right">
+                        <a href="delay_comp_dtl.aspx?payload=Pk_jE8V0fz1NcsAkIwPPdBVdZwt3CgkeH-tYS-8-wHzZIw9FVC6fbebGx6TGoXD2M4nV2_2ODAvVsAPTrM-KHEn2adFiicY2qJWmapgXnT0kgLO4Jr28O68bNeMskBJ3bMXzCrq2Voii1ZPXDDVXvI0wU5bD8ehDRG3M5kfqqCImE8CQYEgBGMUb6qrmdO3q6tQvZLkffTXxKbb-i3Ir-1Tqxcnkq_OSfzW8SR0X8pWGp9m54WwMt5nU82KNQbumpU3LwaS5fAli-In6136A9TRbK9oKydn6sSgqnGkGx9irrJUfMkTcurFzjNN7DBcaAJe_Hx7hblG8PbW9UbHTgg">340</a> 
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        <font color="red">
+                            0</font>
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        321
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        321
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td align="center">
+                        4
+                    </td>
+                    <td align="left">
+                        Nagalassery
+                    </td>
+                    <td align="right">
+                        1360
+                    </td>
+                    <td align="right">
+                        <a href="delay_comp_dtl.aspx?payload=TcZQnYiaHXoHLZUsdjbOyYvpw8Dsy-b8dUxqSnvt_iLDn2Ov5bC8S0dUM-RxT7TmSw2lAjuBlIQ0ACdw5VAMe15Hf_2_S6iAlUpk-fqUBOPmUMLB8M89iJIeGl4ZVWXFoBM8SSlUe7C0QEI9eXhxAqKJIUDdsTNknEu5kym0F_3718T6ZShDt7rnIwU9x_SIHncYaH49feuNazTxTQ4CoQ8-kLH7NrJDdN-T2nWKh9Uy2c7Dc5l_TWbVf24kB16Oo7WvIPqxN1mjLJDWPnAKdaL0wuHzpjXvInPc5bCJNomVtVjte5EoBYIJQ21FJO60yMJWQ9PnL4Rl6JetjWUNUJQxiyRUXCz-Q5ZvfG-px34">3090</a> 
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        <font color="red">
+                            0</font>
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        1360
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        1360
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td align="center">
+                        5
+                    </td>
+                    <td align="left">
+                        Pattithara
+                    </td>
+                    <td align="right">
+                        305
+                    </td>
+                    <td align="right">
+                        <a href="delay_comp_dtl.aspx?payload=98LmI-MdbizdwnmLwu2rBoSSypcIEm3SysVroAp4SVtrN9cO356sIu6D_Ir95USoaViFHXhxpfPqVM_N4KRvA0Hyom_XsE02K0iiniRdRXtQqgM9T25W7hroyUjDA5IqiwxO_NBeaoE5zZWa9JVjmSLJpm8Xolh6ZH1SXH8Crw9ew12QKKlKSr4yBHCgqhgQwcQURbj02x91d7x3A9YveGZ9rrvjelCwguIbk8-snbgVHxk9VOBwdUmGuHkFXYP4ZMx12_4LuhNfK9faz5FYPBi4bDLxJeiDsBIi-abqaQX6k05uaiNMkfAGRzXaJ9dpnHNnEq3seCXzBPjg4cSaAClEtz3LdiYPysFl9wUN1u8">431</a> 
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        <font color="red">
+                            0</font>
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        305
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        305
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td align="center">
+                        6
+                    </td>
+                    <td align="left">
+                        Thirumittacode
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        <font color="red">
+                            0</font>
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td align="center">
+                        7
+                    </td>
+                    <td align="left">
+                        Trithala
+                    </td>
+                    <td align="right">
+                        870
+                    </td>
+                    <td align="right">
+                        <a href="delay_comp_dtl.aspx?payload=xUFBbA0p5-WSlE1m_5qUcaLYF9qo-6NxbaAGpoI840DSQ-osV1Sxp-4TOA_vnvmEyyJFSP5clhix4cjBC9hcylxkjqOcDwcXqVBb4VpFxkBJt6eBDt83x8isQjwTNg0v1V07VvkJgLnyKUxpFPmXMmXv3gm3Bip701keBQdJCZBW51Xf-Hp5syMqA0FhLu0IVDAQ42ISYEPXRAJTDVOL2IUtdZ_-XgeDAkXoB6Tb_kVU29EJaAT9hCE2SWJrLiCPICv3g-0j8KHBV-KYCZE1G7asb71bjAH6USpDD4QQ0stwHMRYKgwp6iw_3gJ9C0rTleeFftdsS4Chp5FK5iTHSwhAkpk_jdDRp_PRXf2QJHI">652</a> 
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        <font color="red">
+                            0</font>
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        870
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        870
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td align="center">
+                        
+                    </td>
+                    <td align="left">
+                         Total 
+                    </td>
+                    <td align="right">
+                        4197
+                    </td>
+                    <td align="right">
+                        7417
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        <font color="red">
+                            0</font>
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        4197
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        4197
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                    <td align="right">
+                        0
+                    </td>
+                </tr>
+            
+                
+                </table>
+            
+    </center>
+      <b><font color="red">
+        </font></b>
+    <br />
+    <div id="ctl00_ContentPlaceHolder1_footer"><font color="red">
+        Note: * Column: [Delayed compensation Paid In Rs.] Delay compensation for the FY
+        2025-2026</font>
+    </div>
+    <br />
+    <center>
+        <p>
+            <b>
+                <a id="ctl00_ContentPlaceHolder1_LinkButton1" href="javascript:__doPostBack(&#39;ctl00$ContentPlaceHolder1$LinkButton1&#39;,&#39;&#39;)">Download In Excel</a>&nbsp;&nbsp;
+                &nbsp;<font color="red">Report Last Updated on:<span id="ctl00_ContentPlaceHolder1_Shedule_updated_date">17/11/2026</span></font> </b>
+        </p>
+    </center>
+
+    </div>
+    </form>
+    <script type="text/javascript"
+src="https://translation-plugin.bhashini.co.in/v2/website_translation_utility.js" data-pos-x=95  data-pos-y=95></script>
+</body>
+</html>
