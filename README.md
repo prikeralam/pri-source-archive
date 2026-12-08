@@ -15,3 +15,4 @@ retrieval date. The datasets themselves are published on the PRI website.
 | Folder | Publisher | Datasets |
 |---|---|---|
 | `employment/nrega_mis` | Ministry of Rural Development, MGNREGA MIS (reports R5.1.5 and R14.1, Kerala, 2018-19 to 2025-26) | PRI-EMP-0018, PRI-EMP-0019 |
+| `employment/epfo_payroll` | Employees' Provident Fund Organisation, payroll data release of 20 September 2025 | PRI-EMP-0026 |
