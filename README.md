@@ -16,3 +16,4 @@ retrieval date. The datasets themselves are published on the PRI website.
 |---|---|---|
 | `employment/nrega_mis` | Ministry of Rural Development, MGNREGA MIS (reports R5.1.5 and R14.1, Kerala, 2018-19 to 2025-26) | PRI-EMP-0018, PRI-EMP-0019 |
 | `employment/epfo_payroll` | Employees' Provident Fund Organisation, payroll data release of 20 September 2025 | PRI-EMP-0026 |
+| `agriculture/agcensus_input_survey` | Department of Agriculture and Farmers Welfare, Agriculture Census Input Survey district tables 2A, 2B, 3, 3A, 5A-5D and 9A, Kerala, 1996-97 to 2016-17 (Excel exports) | PRI-AGR-0028, PRI-AGR-0029, PRI-AGR-0030 |
